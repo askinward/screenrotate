@@ -59,12 +59,35 @@ function buildConfig(state, transform) {
         modeIds[spec[0]] = current[0];
     }
 
-    const updated = logical.map(lm => [
-        lm[0], lm[1], lm[2],
-        lm[5].some(spec => spec[0] === connector) ? transform : lm[3],
-        lm[4],
-        lm[5].map(spec => [spec[0], modeIds[spec[0]], {}]),
-    ]);
+    const [builtin] = logical.filter(lm =>
+        lm[5].some(spec => spec[0] === connector));
+    if (!builtin)
+        throw new Error('Built-in display has no logical monitor');
+
+    const [x, y, scale, currentTransform] = builtin;
+    const mode = monitors.find(([spec]) => spec[0] === connector)[1]
+        .find(m => m[0] === modeIds[connector]);
+    const size = t => (t === 1 || t === 3)
+        ? [mode[2] / scale, mode[1] / scale]
+        : [mode[1] / scale, mode[2] / scale];
+    const [oldW, oldH] = size(currentTransform);
+    const [newW, newH] = size(transform);
+    const dx = newW - oldW;
+    const dy = newH - oldH;
+
+    const right = x + oldW;
+    const bottom = y + oldH;
+    const updated = logical.map(lm => {
+        const isBuiltin = lm[5].some(spec => spec[0] === connector);
+        const nx = !isBuiltin && lm[0] >= right ? lm[0] + dx : lm[0];
+        const ny = !isBuiltin && lm[1] >= bottom ? lm[1] + dy : lm[1];
+        return [
+            nx, ny, lm[2],
+            isBuiltin ? transform : lm[3],
+            lm[4],
+            lm[5].map(spec => [spec[0], modeIds[spec[0]], {}]),
+        ];
+    });
 
     return new GLib.Variant('(uua(iiduba(ssa{sv}))a{sv})', [
         serial,

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.screenrotate"
+          path="/org/gnome/shell/extensions/screenrotate/">
+    <key name="rotate-cycle" type="s">
+      <default>'&lt;Super&gt;&lt;Shift&gt;r'</default>
+      <summary>Cycle laptop display orientation</summary>
+      <description>
+        Keyboard shortcut that cycles the built-in display through normal,
+        90°, 180° and 270°.
+      </description>
+    </key>
+  </schema>
+</schemalist>

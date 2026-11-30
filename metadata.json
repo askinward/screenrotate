@@ -1,0 +1,10 @@
+{
+  "name": "Laptop Display Rotation",
+  "description": "Rotate the built-in laptop display to Normal, 90°, 180° or 270° from the top bar, with an optional Super+Shift+R shortcut.",
+  "uuid": "screenrotate@askinward",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "version": 1,
+  "session-modes": ["user"],
+  "settings-schema": "org.gnome.shell.extensions.screenrotate",
+  "url": "https://github.com/askinward/screenrotate"
+}
